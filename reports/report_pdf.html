@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تقرير تحليل الطلب</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --ink: #14213D; --ink-2: #4A5568; --muted: #718096;
+    --paper: #FFFFFF; --tint: #F3F7FC; --line: #DCE3EC;
+    --blue: #257DE0; --blue-deep: #1757AC; --blue-soft: #E3EEFB;
+    --orange: #F47230; --orange-ink: #B8470F; --orange-soft: #FDEDE4;
+    --green-soft: #E6F4EA; --green-ink: #1E6B34;
+  }
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm;
+    @bottom-center { content: counter(page); font-family: 'IBM Plex Sans Arabic', 'Geeza Pro', Arial, sans-serif; font-size: 9pt; color: #718096; }
+    @bottom-right { content: "تقرير تحليل الطلب · شركة توصيل الوجبات"; font-family: 'IBM Plex Sans Arabic', 'Geeza Pro', Arial, sans-serif; font-size: 8pt; color: #A0AEC0; }
+  }
+  @page :first { margin: 0; @bottom-center { content: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: 'IBM Plex Sans Arabic', 'Geeza Pro', 'SF Arabic', Arial, sans-serif;
+         font-size: 10.5pt; line-height: 1.75; color: var(--ink); background: var(--paper); }
+  h1, h2, h3, .num, .kpi { font-family: 'IBM Plex Sans Arabic', 'Geeza Pro', Arial, sans-serif; }
+  h2 { font-size: 19pt; font-weight: 700; margin: 0 0 4mm; color: var(--ink); line-height: 1.35; }
+  h3 { font-size: 13pt; font-weight: 700; margin: 6mm 0 2mm; color: var(--ink); }
+  p { margin: 0 0 3mm; }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+  .chapter { break-before: page; }
+  .eyebrow { font-family: 'IBM Plex Sans Arabic', Arial, sans-serif; font-size: 9.5pt; font-weight: 700; color: var(--blue); letter-spacing: .5px; margin-bottom: 1mm; }
+  .muted { color: var(--muted); }
+  .small { font-size: 9pt; }
+
+  /* cover */
+  .cover { height: 297mm; background: var(--ink); color: #F3F5F9; padding: 40mm 22mm 22mm; display: flex; flex-direction: column; break-after: page; }
+  .cover .band { width: 28mm; height: 2.2mm; background: var(--orange); border-radius: 2mm; margin-bottom: 10mm; }
+  .cover h1 { font-size: 32pt; font-weight: 700; line-height: 1.3; margin: 0 0 6mm; color: #FFFFFF; }
+  .cover .sub { font-size: 13pt; color: #BFCBE0; margin-bottom: 18mm; }
+  .cover .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: auto; }
+  .cover .c { background: rgba(255,255,255,.07); border-radius: 3mm; padding: 6mm 7mm; }
+  .cover .c .num { font-size: 26pt; font-weight: 700; color: #FFFFFF; line-height: 1.1; }
+  .cover .c .lbl { font-size: 9.5pt; color: #BFCBE0; margin-top: 1.5mm; line-height: 1.6; }
+  .cover .meta { margin-top: 12mm; font-size: 9.5pt; color: #8FA3C4; }
+
+  /* boxes */
+  .answer { background: var(--blue-soft); border-right: 4px solid var(--blue); border-radius: 2mm; padding: 4mm 5mm; margin: 0 0 4mm; }
+  .answer .t { font-family: 'IBM Plex Sans Arabic', Arial, sans-serif; font-weight: 700; font-size: 9.5pt; color: var(--blue-deep); margin-bottom: 1mm; }
+  .answer p { margin: 0; font-size: 11.5pt; font-weight: 500; }
+  .note { background: var(--tint); border-radius: 2mm; padding: 3.5mm 5mm; margin: 3mm 0 4mm; font-size: 9.8pt; color: var(--ink-2); }
+  .note b { color: var(--ink); }
+  .tags { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 3mm 0 2mm; }
+  .tag { border-radius: 2mm; padding: 3mm 4mm; font-size: 9.6pt; line-height: 1.65; }
+  .tag .h { font-family: 'IBM Plex Sans Arabic', Arial, sans-serif; font-weight: 700; font-size: 9pt; margin-bottom: 1mm; }
+  .tag.proven { background: var(--green-soft); } .tag.proven .h { color: var(--green-ink); }
+  .tag.maybe { background: var(--orange-soft); } .tag.maybe .h { color: var(--orange-ink); }
+
+  figure { margin: 3mm 0 5mm; break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 76mm; width: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 2mm; display: block; }
+  figure.big img { max-height: 92mm; }
+  figcaption { font-size: 8.8pt; color: var(--muted); margin-top: 1.5mm; }
+
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 9.6pt; break-inside: avoid; }
+  th { background: var(--ink); color: #FFFFFF; font-family: 'IBM Plex Sans Arabic', Arial, sans-serif; font-weight: 700; padding: 2.2mm 3mm; text-align: right; font-size: 9.4pt; }
+  td { padding: 2.2mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr.hl td { background: var(--blue-soft); font-weight: 600; }
+  td.n, th.n { text-align: left; direction: ltr; white-space: nowrap; }
+
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 4mm 0 5mm; }
+  .kpi-card { border-top: 3px solid var(--blue); background: var(--tint); border-radius: 2mm; padding: 4mm; }
+  .kpi-card.o { border-top-color: var(--orange); }
+  .kpi-card .kpi { font-size: 22pt; font-weight: 700; line-height: 1.15; color: var(--ink); }
+  .kpi-card .lbl { font-size: 9pt; color: var(--ink-2); line-height: 1.55; margin-top: 1mm; }
+
+  ol.summary { padding-right: 6mm; margin: 2mm 0 5mm; }
+  ol.summary li { margin-bottom: 2.5mm; font-size: 11pt; }
+  ul { padding-right: 6mm; margin: 1mm 0 4mm; } li { margin-bottom: 1.5mm; }
+
+  .toc { margin-top: 4mm; }
+  .toc div { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--line); padding: 2.2mm 0; font-size: 11pt; }
+  .toc span.no { font-family: 'IBM Plex Sans Arabic', Arial, sans-serif; color: var(--blue); font-weight: 700; margin-left: 3mm; }
+
+  .rec { border: 1px solid var(--line); border-radius: 2.5mm; padding: 4mm 5mm; margin-bottom: 4mm; break-inside: avoid; }
+  .rec .head { display: flex; gap: 3mm; align-items: baseline; margin-bottom: 2mm; }
+  .rec .no { font-family: 'IBM Plex Sans Arabic', Arial, sans-serif; font-size: 20pt; font-weight: 700; color: var(--blue); line-height: 1; }
+  .rec .title { font-family: 'IBM Plex Sans Arabic', Arial, sans-serif; font-size: 13pt; font-weight: 700; }
+  .rec .rows { display: grid; grid-template-columns: 26mm 1fr; gap: 1.5mm 3mm; font-size: 10pt; }
+  .rec .k { color: var(--muted); font-weight: 600; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 3mm 0 4mm; }
+  .step { background: var(--tint); border-radius: 2mm; padding: 3.5mm; font-size: 9.5pt; line-height: 1.6; }
+  .step .n { font-family: 'IBM Plex Sans Arabic', Arial, sans-serif; font-size: 16pt; font-weight: 700; color: var(--blue); line-height: 1; }
+  .step .who { color: var(--muted); font-size: 8.6pt; }
+  .formula { text-align: center; font-family: 'IBM Plex Sans Arabic', Arial, sans-serif; font-size: 14pt; font-weight: 700; background: var(--blue-soft); color: var(--blue-deep); border-radius: 2mm; padding: 4mm; margin: 3mm 0; }
+
+  dl.gloss { display: grid; grid-template-columns: 38mm 1fr; gap: 2.5mm 4mm; font-size: 10pt; }
+  dl.gloss dt { font-weight: 600; color: var(--ink); }
+  dl.gloss dd { margin: 0; color: var(--ink-2); }
+  .avoid { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<section class="cover">
+  <div class="band"></div>
+  <h1>نشتري بدقة أكبر، ونعرف ما يرفع الطلب فعلًا</h1>
+  <div class="sub">تقرير تحليل الطلب لشركة توصيل الوجبات<br>145 أسبوعًا · 77 مركزًا · 51 وجبة · حوالي 120 مليون طلب</div>
+  <div class="grid">
+    <div class="c"><div class="num">−45%</div><div class="lbl">فائض المواد عند الشراء بالتنبؤ، مع تلبية 95% من الطلبات نفسها</div></div>
+    <div class="c"><div class="num">+73%</div><div class="lbl">طلب أعلى مع البريد الترويجي، للوجبة نفسها في المركز نفسه</div></div>
+    <div class="c"><div class="num">129%</div><div class="lbl">فائض الأسبوع التالي للعرض بالطريقة الحالية، مقابل 36% مع التنبؤ</div></div>
+    <div class="c"><div class="num">22 / 51</div><div class="lbl">وجبة تصنع 80% من كل الطلبات</div></div>
+  </div>
+  <div class="meta">إلى: مديرة العمليات · ديسمبر 2026</div>
+</section>
+
+<!-- ===================== CONTENTS + SUMMARY ===================== -->
+<section>
+  <div class="eyebrow">قبل أن تبدأ</div>
+  <h2>محتويات التقرير</h2>
+  <div class="toc">
+    <div><span><span class="no">1</span>الملخص في خمسة أسطر</span><span class="muted">3</span></div>
+    <div><span><span class="no">2</span>المشكلة والأسئلة</span><span class="muted">4</span></div>
+    <div><span><span class="no">3</span>البيانات: ماذا فحصنا وماذا وجدنا</span><span class="muted">5</span></div>
+    <div><span><span class="no">4</span>النتائج: إجابة الأسئلة الستة</span><span class="muted">6</span></div>
+    <div><span><span class="no">5</span>التنبؤ بالطلب وكيف يُستخدم في الشراء</span><span class="muted">12</span></div>
+    <div><span><span class="no">6</span>محاكاة الشراء: الهدر والنفاد</span><span class="muted">14</span></div>
+    <div><span><span class="no">7</span>التوصيات</span><span class="muted">15</span></div>
+    <div><span><span class="no">8</span>حدود التحليل</span><span class="muted">16</span></div>
+    <div><span><span class="no">9</span>كيف عملنا (للمهتمين بالتفاصيل)</span><span class="muted">17</span></div>
+    <div><span><span class="no">م</span>ملحق: مصطلحات ومصادر الأرقام</span><span class="muted">18</span></div>
+  </div>
+
+  <div class="note" style="margin-top:8mm;">
+    <b>كيف تقرأ هذا التقرير؟</b> كل سؤال يبدأ بـ<b>صندوق أزرق</b> فيه الجواب المختصر، ثم رسم، ثم الشرح. ونفرّق دائمًا بين نوعين من الاستنتاج:
+    <div class="tags">
+      <div class="tag proven"><div class="h">✓ تثبته البيانات</div>ما قسناه مباشرة بالأرقام.</div>
+      <div class="tag maybe"><div class="h">؟ تفسير محتمل</div>ما نظن أنه السبب، لكن البيانات وحدها لا تثبته.</div>
+    </div>
+    والمصطلحات الإحصائية القليلة المستخدمة مشروحة بلغة بسيطة في الملحق.
+  </div>
+
+  <div class="chapter"></div>
+  <div class="eyebrow">1</div>
+  <h2>الملخص في خمسة أسطر</h2>
+  <ol class="summary">
+    <li><b>الشراء بالتنبؤ بدل «طلب الأسبوع السابق» يخفض فائض المواد 45%</b> مع تلبية 95% من الطلبات نفسها، لأن خطأ التقدير ينخفض 25%.</li>
+    <li><b>البريد الترويجي يرتبط بطلب أعلى 73%</b> للوجبة نفسها في المركز نفسه، والظهور في الصفحة الرئيسية بـ 52%، بعد استبعاد أثر الخصم.</li>
+    <li><b>أكبر هدر يقع في الأسبوع التالي للعرض:</b> المركز يشتري كأن العرض مستمر، فيفيض 129% من الطلب، مقابل 36% مع التنبؤ.</li>
+    <li><b>الطلب مركّز:</b> 22 وجبة من 51 تصنع 80% من الطلب، و10 وجبات كبيرة تحتاج 43% من المخزون الاحتياطي.</li>
+    <li><b>النمو الظاهر (+2%) يقابله توسيع القائمة (+8%):</b> الوجبات نفسها في المراكز نفسها انخفض طلبها 5%.</li>
+  </ol>
+
+  <div class="kpis">
+    <div class="kpi-card"><div class="kpi">119.6 مليون</div><div class="lbl">إجمالي الطلبات، بمتوسط 824,534 طلبًا في الأسبوع</div></div>
+    <div class="kpi-card o"><div class="kpi">5.7%</div><div class="lbl">متوسط الخصم. لكن نصف الصفوف تقريبًا بلا خصم يُذكر (الوسيط 0.1%)</div></div>
+    <div class="kpi-card"><div class="kpi">14.8%</div><div class="lbl">من الصفوف فيها عرض: بريد 8.1%، وصفحة رئيسية 10.9%</div></div>
+  </div>
+  <p class="small muted">الإيرادات (سعر البيع × الطلبات): حوالي 31.9 مليار بعملة غير محددة في البيانات.</p>
+</section>
+
+<!-- ===================== PROBLEM + DATA ===================== -->
+<section class="chapter">
+  <div class="eyebrow">2</div>
+  <h2>المشكلة والأسئلة</h2>
+  <p>كل مدير مركز يطلب المواد الخام سريعة التلف مرة كل أسبوع بحسب خبرته. فتُرمى مواد في بعض الأسابيع، وتنفد وجبات في أسابيع أخرى. وفريق التسويق يستخدم البريد والصفحة الرئيسية والخصم، دون أن يعرف أي أداة ترفع الطلب فعلًا.</p>
+  <p>حوّلنا ذلك إلى ستة أسئلة تجيب عنها البيانات:</p>
+  <table>
+    <tr><th style="width:8%">#</th><th>السؤال</th><th style="width:28%">لماذا يهم العميل</th></tr>
+    <tr><td>1</td><td>كيف يتغيّر الطلب من أسبوع لآخر؟</td><td>هل نتوقع نموًا أم ثباتًا؟</td></tr>
+    <tr><td>2</td><td>أي الفئات والوجبات تصنع معظم الطلب؟</td><td>أين نركّز دقة الشراء</td></tr>
+    <tr><td>3</td><td>أي المراكز أعلى أداءً؟ وهل يختلف حسب النوع؟</td><td>مقارنة المراكز بعدل</td></tr>
+    <tr><td>4</td><td>هل يرفع البريد والصفحة الرئيسية الطلب؟ وبكم؟</td><td>قرارات التسويق</td></tr>
+    <tr><td>5</td><td>ما علاقة الخصم بالطلب؟</td><td>عمق الخصم المناسب</td></tr>
+    <tr><td>6</td><td>أي الوجبات تحتاج مخزونًا احتياطيًا أكبر؟</td><td>تقليل النفاد دون زيادة الهدر</td></tr>
+  </table>
+  <p>ثم أضفنا <b>نموذج تنبؤ</b> و<b>محاكاة للشراء</b> لنجيب عن السؤال الأهم: كم نشتري الأسبوع القادم؟</p>
+
+  <div class="chapter"></div>
+  <div class="eyebrow">3</div>
+  <h2>البيانات: ماذا فحصنا وماذا وجدنا</h2>
+  <p>ثلاثة ملفات: طلبات كل وجبة في كل مركز كل أسبوع، وبيانات المراكز، وبيانات الوجبات. ربطناها في جدول واحد، ثم فحصنا جودته:</p>
+  <table>
+    <tr><th style="width:30%">ما فحصناه</th><th>النتيجة</th><th style="width:20%">القرار</th></tr>
+    <tr><td>ربط الملفات الثلاثة</td><td>456,548 صفًا و119,557,485 طلبًا <b>قبل الربط وبعده</b>: لا فقد ولا تكرار</td><td>✓ سليم</td></tr>
+    <tr><td>القيم المفقودة والصفوف المكررة</td><td>لا يوجد</td><td>✓ سليم</td></tr>
+    <tr><td>سعر البيع أعلى من السعر الأساسي</td><td>25% من الصفوف. لكن في 95% منها الفرق ثابت: <b>+1 أو +2 بالضبط</b>، أي نمط تسعير لا رفع حقيقي للسعر</td><td>أبقيناها، وتُعامل كـ«بلا خصم تقريبًا»</td></tr>
+    <tr><td>الطلبات الشاذة</td><td>1.8% من الصفوف غير معتادة للوجبة نفسها في المركز نفسه. و65% من العالية منها في أسابيع عروض</td><td>أبقيناها مع علامة. هي استجابة حقيقية للعروض</td></tr>
+    <tr><td>الأسابيع الناقصة</td><td>6 وجبات أُضيفت للقائمة لاحقًا (3 أسماك من الأسبوع 59، و3 سلطات بين 10 و18)</td><td>الغياب = «لم تُعرض»، لا «طلب صفر»</td></tr>
+  </table>
+  <div class="note"><b>لماذا لم نحذف الشاذ؟</b> لأن معظمه يقع في أسابيع العروض. حذفه كان سيخفي أثر العروض نفسه، وهو ما نريد قياسه. لم نحذف أي صف، وكل قرار (17 قرارًا) موثق في ملف <span class="ltr">docs/decisions.md</span>.</div>
+</section>
+
+<!-- ===================== Q1 ===================== -->
+<section class="chapter">
+  <div class="eyebrow">4 · النتائج</div>
+  <h2>س1: كيف يتغيّر الطلب من أسبوع لآخر؟</h2>
+  <div class="answer"><div class="t">الجواب المختصر</div><p>الطلب شبه ثابت (حوالي 810 آلاف طلب أسبوعيًا، +2% بين نصفي الفترة)، لكن الوجبات نفسها في المراكز نفسها تراجعت 5%، ويخفي ذلك توسع القائمة.</p></div>
+  <figure><img style="max-height:62mm" src="figures/fig1_weekly_demand.png" alt="الطلب الأسبوعي"><figcaption>شكل 1: الطلب الأسبوعي مع متوسط 4 أسابيع. الأسابيع الشاذة معلّمة.</figcaption></figure>
+  <p>الطلب يتغير عادةً 9% من أسبوع لآخر. وفي 3 أسابيع تغيّر بحدة: الأسبوع 5 (+48%)، والأسبوع 48 (+61%)، والأسبوع 62 (−53%). تحققنا أن هذه تغيرات حقيقية في الطلب، لا نقص في البيانات: عدد الوجبات المعروضة فيها تغيّر 11% أو أقل فقط.</p>
+  <figure><img style="max-height:62mm" src="figures/fig2_like_for_like.png" alt="النمو مثلًا بمثل"><figcaption>شكل 2: كم تغيّر كل مقياس بين النصف الثاني من الفترة والنصف الأول.</figcaption></figure>
+  <div class="tags">
+    <div class="tag proven"><div class="h">✓ تثبته البيانات</div>عدد الوجبات المعروضة في المراكز زاد 8%، بينما انخفض طلب الوجبات الموجودة طوال الفترة 5%. وهذه الوجبات تمثل 69% من الطلب.</div>
+    <div class="tag maybe"><div class="h">؟ تفسير محتمل</div>الوجبات الجديدة تأخذ من طلب القديمة، أو أن الطلب الأساسي يتراجع. البيانات لا تفرّق بين الاحتمالين.</div>
+  </div>
+</section>
+
+<!-- ===================== Q2 ===================== -->
+<section class="chapter">
+  <h2>س2: أي الفئات والوجبات تصنع معظم الطلب؟</h2>
+  <div class="answer"><div class="t">الجواب المختصر</div><p>5 فئات من 14 تصنع 80% من الطلب، والمشروبات وحدها 34%. و22 وجبة من 51 تصنع 80% من الطلب.</p></div>
+  <figure><img src="figures/fig3_categories.png" alt="الفئات"><figcaption>شكل 3: حصة كل فئة من الطلبات (أزرق) ومن الإيرادات (رمادي).</figcaption></figure>
+  <div class="note"><b>لاحظ الفرق بين الطلبات والإيرادات:</b> المشروبات 34% من الطلبات لكن 23% فقط من الإيرادات لأنها رخيصة. والبيتزا 6% من الطلبات لكن 12% من الإيرادات. لذلك: <b>حجم الطلب</b> هو المهم لتخطيط المواد، و<b>الإيرادات</b> مهمة لاختيار ما نروّج له.</div>
+  <figure><img src="figures/fig4_meal_concentration.png" alt="تركّز الطلب"><figcaption>شكل 4: النسبة التراكمية من الطلب، والوجبات مرتبة من الأكبر.</figcaption></figure>
+</section>
+
+<!-- ===================== Q3 ===================== -->
+<section class="chapter">
+  <h2>س3: أي المراكز أعلى أداءً؟</h2>
+  <div class="answer"><div class="t">الجواب المختصر</div><p>أفضل 10 مراكز تصنع 26% من الطلب. والنوع B يبيع أكثر، لكن الفرق يختفي بعد أخذ مساحة المركز في الحساب: الفرق في الحجم لا في النوع.</p></div>
+  <figure><img src="figures/fig5_center_type.png" alt="المراكز حسب النوع"><figcaption>شكل 5: يسار: متوسط الطلب الأسبوعي لكل مركز. يمين: الطلب لكل وحدة من مساحة التشغيل. كل نقطة مركز.</figcaption></figure>
+  <table>
+    <tr><th>نوع المركز</th><th class="n">عدد المراكز</th><th class="n">وسيط الطلب الأسبوعي</th><th class="n">الطلب لكل وحدة مساحة</th></tr>
+    <tr><td>النوع A</td><td class="n">43</td><td class="n">10,007</td><td class="n">2,595</td></tr>
+    <tr class="hl"><td>النوع B</td><td class="n">15</td><td class="n">13,149</td><td class="n">2,630</td></tr>
+    <tr><td>النوع C</td><td class="n">19</td><td class="n">7,006</td><td class="n">2,285</td></tr>
+  </table>
+  <div class="tags">
+    <div class="tag proven"><div class="h">✓ تثبته البيانات</div>الأنواع تختلف في حجم الطلب اختلافًا حقيقيًا (لا بالصدفة). والمساحة ترتبط بقوة بالطلب. لكن الطلب لكل وحدة مساحة لا يختلف بين الأنواع.</div>
+    <div class="tag maybe"><div class="h">؟ تفسير محتمل</div>مراكز النوع B أكبر، فتخدم منطقة أوسع. فلا معنى لمقارنة مركز صغير بكبير دون قسمة الطلب على المساحة.</div>
+  </div>
+</section>
+
+<!-- ===================== Q4 ===================== -->
+<section class="chapter">
+  <h2>س4: هل يرفع البريد والصفحة الرئيسية الطلب؟ وبكم؟</h2>
+  <div class="answer"><div class="t">الجواب المختصر</div><p>نعم. مع البريد كان طلب الوجبة نفسها في المركز نفسه أعلى بـ 73%، ومع الصفحة الرئيسية بـ 52%، بعد استبعاد أثر الخصم المرافق والموسم.</p></div>
+  <p><b>كيف قارنّا؟</b> لا نقارن وجبات مختلفة ببعضها، لأن العروض تذهب غالبًا لوجبات طلبها مرتفع أصلًا. بل نقارن <b>الوجبة نفسها في المركز نفسه</b> في أسابيع العرض وأسابيعها بلا عرض. ثم نفصل أثر الخصم، لأن العروض تأتي مع خصم أكبر.</p>
+  <figure><img src="figures/fig6_promo_boxplot.png" alt="الطلب مع العرض وبدونه"><figcaption>شكل 6: <b>النقطة البرتقالية = الزيادة الصافية</b> بعد استبعاد أثر الخصم والموسم، وهي الرقم الذي نعتمده. الصندوق الفاتح خلفها يبيّن كيف توزّعت آلاف الحالات (وجبة × مركز) قبل هذا الضبط.</figcaption></figure>
+  <table>
+    <tr><th>الأداة</th><th class="n">الرقم النهائي</th><th class="n">المدى المرجّح</th><th class="n">المقارنة البسيطة (مضللة)</th></tr>
+    <tr class="hl"><td>البريد الترويجي</td><td class="n">+73%</td><td class="n">67% – 78%</td><td class="n">+175%</td></tr>
+    <tr class="hl"><td>الصفحة الرئيسية</td><td class="n">+52%</td><td class="n">49% – 55%</td><td class="n">+185%</td></tr>
+    <tr><td>الاثنان معًا</td><td class="n">+162%</td><td class="n">—</td><td class="n">—</td></tr>
+  </table>
+  <div class="tags">
+    <div class="tag proven"><div class="h">✓ تثبته البيانات</div>مع البريد ارتفع الطلب في 97% من الحالات. ولا ينخفض في الأسبوع التالي للعرض. والنتيجة ثابتة حتى بعد حذف الأسابيع الشاذة (+68%).</div>
+    <div class="tag maybe"><div class="h">؟ تفسير محتمل</div>أن البريد <b>هو سبب</b> الزيادة. لم توزَّع العروض عشوائيًا، فقد يكون التسويق اختار أسابيع كان الطلب سيرتفع فيها أصلًا.</div>
+  </div>
+</section>
+
+<!-- ===================== Q5 ===================== -->
+<section class="chapter">
+  <h2>س5: ما علاقة الخصم بالطلب؟</h2>
+  <div class="answer"><div class="t">الجواب المختصر</div><p>في الأسابيع بلا أي عرض، كل 10 نقاط خصم إضافية ترتبط بطلب أعلى 13%. والعائد يتباطأ بعد خصم 30%.</p></div>
+  <figure><img src="figures/fig7_discount_scatter.png" alt="الخصم والطلب"><figcaption>شكل 7: المحور العمودي = <b>كم ضعف الطلب المعتاد</b> للوجبة نفسها في المركز نفسه («المعتاد» = أسبوع عادي). الخطان هما الرسالة: البرتقالي (مع عرض) أعلى من الأزرق (بلا عرض) عند كل مستوى خصم. النقاط الخفيفة في الخلفية عيّنة من الأسابيع.</figcaption></figure>
+  <ul>
+    <li><b>لماذا فصلنا الخصم عن العروض؟</b> في أسابيع البريد يكون الخصم 23% في المتوسط، مقابل 3.5% في الأسابيع العادية. لو لم نفصلهما لظهر أثر الخصم 30% بدل 13%.</li>
+    <li><b>العائد يتباطأ:</b> خصم 20–30% يرتبط بطلب أعلى 36%، وخصم أكبر من 30% بـ 39% فقط.</li>
+    <li><b>الخصم والبريد معًا أقوى:</b> البريد بلا خصم يرتبط بطلب أعلى 40%، ومع الخصم المعتاد بـ 73%.</li>
+  </ul>
+</section>
+
+<!-- ===================== Q6 ===================== -->
+<section class="chapter">
+  <h2>س6: أي الوجبات تحتاج مخزونًا احتياطيًا أكبر؟</h2>
+  <div class="answer"><div class="t">الجواب المختصر</div><p>10 وجبات كبيرة تحتاج 43% من كل المخزون الاحتياطي. والوجبات «الأكثر تذبذبًا» ليست هي التي تحتاج أكبر مخزون، لأنها صغيرة.</p></div>
+  <p><b>المخزون الاحتياطي</b> كمية إضافية فوق المتوقع تحمي من النفاد. وحجمه يعتمد على أمرين معًا: <b>كم تبيع الوجبة</b>، و<b>كم يتقلب طلبها</b>. لذلك رتّبنا الوجبات بالاثنين معًا.</p>
+  <figure><img src="figures/fig8_safety_stock.png" alt="المخزون الاحتياطي"><figcaption>شكل 8: المخزون الاحتياطي الأسبوعي المقترح لأكبر 10 وجبات، مجموع كل المراكز، لتلبية حوالي 95% من الطلب.</figcaption></figure>
+  <div class="tags">
+    <div class="tag proven"><div class="h">✓ تثبته البيانات</div>لا وجبة من أكثر 10 وجبات تذبذبًا ضمن أكثر 10 تحتاج مخزونًا. والوجبات الكبيرة أكثر استقرارًا نسبيًا، لكنها تحتاج ثلثي المخزون الاحتياطي لأن حجمها كبير.</div>
+    <div class="tag maybe"><div class="h">؟ ملاحظة مهمة</div>على مستوى المركز الواحد، 13% فقط من تقلب الطلب يرتبط بأسابيع العروض. فكل مركز يحتاج احتياطيًا حتى لو نسّق مع التسويق.</div>
+  </div>
+</section>
+
+<!-- ===================== FORECAST ===================== -->
+<section class="chapter">
+  <div class="eyebrow">5</div>
+  <h2>التنبؤ بالطلب وكيف يُستخدم في الشراء</h2>
+  <div class="answer"><div class="t">الجواب المختصر</div><p>النموذج يتنبأ بطلب كل وجبة في كل مركز بخطأ أقل 25% من الطريقة الحالية تقريبًا (طلب الأسبوع السابق)، وأقل 41% عند التنبؤ لعشرة أسابيع.</p></div>
+  <p><b>كيف يعمل؟</b> النموذج (<span class="ltr">Random Forest</span>) يتعلم من الماضي العلاقة بين الطلب وبين: طلب الأسابيع السابقة، ومتوسطه المعتاد، والسعر والخصم، وهل هناك بريد أو ظهور في الصفحة الرئيسية. العروض والأسعار <b>تقررها الشركة مسبقًا</b>، فيعرفها النموذج قبل الأسبوع. وهذا ما لا يعرفه «طلب الأسبوع السابق».</p>
+  <p><b>كيف اختبرناه؟</b> دربناه على الأسابيع حتى 135، واختبرناه على آخر 10 أسابيع (136–145) التي لم يرها، وقارنّاه بطلب الأسبوع السابق.</p>
+  <table>
+    <tr><th>متوسط الخطأ لكل وجبة في كل مركز (طلبات)</th><th class="n">طلب الأسبوع السابق</th><th class="n">انحدار خطي</th><th class="n">Random Forest</th></tr>
+    <tr class="hl"><td>أسبوع واحد للأمام (الشراء الأسبوعي)</td><td class="n">79</td><td class="n">65</td><td class="n">59 (−25%)</td></tr>
+    <tr><td>عشرة أسابيع للأمام (مثل ملف الاختبار)</td><td class="n">110</td><td class="n">69</td><td class="n">65 (−41%)</td></tr>
+  </table>
+  <figure><img src="figures/fig9_forecast_accuracy.png" alt="دقة التنبؤ"><figcaption>شكل 9: متوسط الخطأ (أقل = أفضل).</figcaption></figure>
+  <p>أكبر تحسن في <b>أسابيع العروض</b> (خطأ أقل 30%) وفي <b>الأسبوع التالي للعرض</b> (خطأ أقل 67%).</p>
+</section>
+
+<section class="chapter">
+  <h3 style="margin-top:0;">التنبؤ للأسابيع القادمة (ملف الاختبار: 146–155)</h3>
+  <p>بعد التحقق، أعدنا تدريب النموذج على كل البيانات وتنبأنا بالأسابيع العشرة التالية: <b>حوالي 7.5 مليون طلب</b>، بمتوسط 749 ألفًا أسبوعيًا (32,573 تنبؤًا، لكل وجبة في كل مركز كل أسبوع).</p>
+  <figure><img src="figures/fig10_test_forecast.png" alt="تنبؤ الأسابيع القادمة"><figcaption>شكل 10: الطلب الفعلي حتى الأسبوع 145، ثم التنبؤ للأسابيع 146–155 (المنطقة المظللة).</figcaption></figure>
+
+  <h3>كيف يُستخدم التنبؤ في الشراء؟</h3>
+  <div class="formula">كمية الشراء = التنبؤ للأسبوع القادم + مخزون احتياطي</div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div>التسويق يُدخل عروض وأسعار الأسبوع القادم<div class="who">فريق التسويق</div></div>
+    <div class="step"><div class="n">2</div>النموذج يُخرج ورقة شراء لكل مركز<div class="who">آليًا</div></div>
+    <div class="step"><div class="n">3</div>المدير يراجع ويعدّل بما يعرفه محليًا<div class="who">مدير المركز</div></div>
+    <div class="step"><div class="n">4</div>مقارنة الفعلي بالتنبؤ وضبط الاحتياطي<div class="who">أسبوعيًا</div></div>
+  </div>
+  <p>مثال من ورقة الشراء لأكبر مركز (رقم 13) في الأسبوع 146:</p>
+  <table>
+    <tr><th>الوجبة</th><th>عرض؟</th><th class="n">التنبؤ</th><th class="n">احتياطي</th><th class="n">كمية الشراء</th></tr>
+    <tr><td>مشروبات 1885</td><td>صفحة رئيسية</td><td class="n">2,674</td><td class="n">807</td><td class="n"><b>3,481</b></td></tr>
+    <tr><td>أطباق أرز 2290</td><td>—</td><td class="n">2,015</td><td class="n">724</td><td class="n"><b>2,739</b></td></tr>
+    <tr><td>مشروبات 1993</td><td>صفحة رئيسية</td><td class="n">1,700</td><td class="n">892</td><td class="n"><b>2,592</b></td></tr>
+    <tr><td>أطباق أرز 1109</td><td>—</td><td class="n">1,659</td><td class="n">553</td><td class="n"><b>2,212</b></td></tr>
+  </table>
+  <p class="small muted">المدير لا يُلغى دوره: يبدأ من رقم أدق، ويعدّل بما يعرفه، مثل حدث محلي.</p>
+</section>
+
+<!-- ===================== SIMULATION ===================== -->
+<section class="chapter">
+  <div class="eyebrow">6 · لمستنا الخاصة</div>
+  <h2>محاكاة الشراء: ماذا كان سيحدث للهدر والنفاد؟</h2>
+  <div class="answer"><div class="t">الجواب المختصر</div><p>بنفس مستوى الخدمة (تلبية 95% من الطلبات)، الشراء بالتنبؤ يحتاج فائضًا أقل بـ 45% ومشتريات أقل بـ 19%. وأوضح فرق في الأسبوع التالي للعرض.</p></div>
+  <p>مقياس الخطأ وحده لا يكفي العميل. لذلك سألنا: لو اشترت المراكز بالتنبؤ في آخر 10 أسابيع، كم وحدة كانت ستفيض (<b>هدر</b>)، وكم كانت ستنقص (<b>نفاد</b>)؟ وضبطنا حجم الاحتياطي في كل طريقة حتى تصل <b>النسبة نفسها من الطلبات الملبّاة</b>، لتكون المقارنة عادلة.</p>
+  <figure><img style="max-height:64mm" src="figures/fig11_purchase_simulation.png" alt="محاكاة الشراء"><figcaption>شكل 11: لكل 100 وجبة طلبها العملاء: <b>الفائض</b> = وحدات اشتُريت ولم تُبع، و<b>النقص</b> = طلبات لم تجد الوجبة. مثال: فائض 38 يعني 38 وحدة زائدة لكل 100 وجبة طُلبت.</figcaption></figure>
+  <table>
+    <tr><th>طريقة الشراء</th><th class="n">الفائض (هدر محتمل)</th><th class="n">الطلب غير الملبّى</th></tr>
+    <tr><td>اليوم تقريبًا: طلب الأسبوع السابق بلا احتياطي</td><td class="n">18%</td><td class="n">17%</td></tr>
+    <tr><td>طلب الأسبوع السابق + احتياطي</td><td class="n">70%</td><td class="n">5%</td></tr>
+    <tr class="hl"><td>التنبؤ + احتياطي</td><td class="n">38%</td><td class="n">5%</td></tr>
+  </table>
+  <table>
+    <tr><th>في توقيت العروض</th><th class="n">طلب الأسبوع السابق + احتياطي</th><th class="n">التنبؤ + احتياطي</th></tr>
+    <tr><td>أسبوع العرض: طلب غير ملبّى</td><td class="n">14%</td><td class="n">9%</td></tr>
+    <tr class="hl"><td>الأسبوع التالي للعرض: فائض</td><td class="n">129%</td><td class="n">36%</td></tr>
+  </table>
+  <div class="note"><b>ما معنى ذلك؟</b> بعد العرض، يشتري المركز كأن العرض مستمر، لأن «طلب الأسبوع السابق» كان مرتفعًا. وهذا النمط يتطابق مع ما وصفته الإدارة: هدر في أسابيع ونفاد في أخرى.</div>
+</section>
+
+<!-- ===================== RECOMMENDATIONS ===================== -->
+<section class="chapter">
+  <div class="eyebrow">7</div>
+  <h2>التوصيات</h2>
+  <p>ثلاثة قرارات. لكل منها رقم يدعمه، ومؤشر يقيس نجاحه بعد التطبيق.</p>
+
+  <div class="rec">
+    <div class="head"><span class="no">1</span><span class="title">اشتروا بالتنبؤ + مخزون احتياطي بدل طلب الأسبوع السابق</span></div>
+    <div class="rows">
+      <div class="k">القرار</div><div>ورقة شراء أسبوعية لكل مركز من النموذج. ابدأوا بتجربة 4 أسابيع في أكبر 10 مراكز، ثم عمّموا.</div>
+      <div class="k">الرقم</div><div>خطأ التقدير أقل 25%. وبنفس تلبية 95%، الفائض أقل 45% والمشتريات أقل 19%.</div>
+      <div class="k">مؤشر النجاح</div><div>نسبة الخطأ الأسبوعية لكل مركز (WAPE): الهدف أقل من 26% (اليوم 35%)، مع تلبية 95% أو أكثر.</div>
+    </div>
+  </div>
+
+  <div class="rec">
+    <div class="head"><span class="no">2</span><span class="title">أرسلوا تقويم العروض لمديري المراكز قبل موعد الشراء</span></div>
+    <div class="rows">
+      <div class="k">القرار</div><div>جدول أسبوعي بالوجبات المروَّجة، مع تنبيه خاص: «انتهى العرض، اخفضوا الكمية».</div>
+      <div class="k">الرقم</div><div>البريد +73%، والصفحة الرئيسية +52%، والاثنان معًا +162%. والفائض بعد العرض 129% بالطريقة الحالية.</div>
+      <div class="k">مؤشر النجاح</div><div>الفائض في الأسبوع التالي للعرض، والطلب غير الملبّى في أسبوع العرض.</div>
+    </div>
+  </div>
+
+  <div class="rec">
+    <div class="head"><span class="no">3</span><span class="title">اجمعوا البريد مع خصم معتدل (20–30%)، واختبروه بتجربة عشوائية</span></div>
+    <div class="rows">
+      <div class="k">القرار</div><div>لا تتجاوزوا خصم 30%. وأرسلوا البريد لنصف المراكز فقط (باختيار عشوائي)، ثم قارنوا بالنصف الآخر.</div>
+      <div class="k">الرقم</div><div>البريد بلا خصم +40%، ومع الخصم المعتاد +73%. وما فوق 30% يضيف 3 نقاط فقط.</div>
+      <div class="k">مؤشر النجاح</div><div>الزيادة في الطلب لكل حملة مقارنة بالمراكز التي لم تستلم البريد، ومتوسط عمق الخصم.</div>
+    </div>
+  </div>
+
+  <div class="note"><b>أولوية إضافية:</b> ركّزوا دقة الشراء أولًا على 22 وجبة تصنع 80% من الطلب، و10 وجبات تحتاج 43% من المخزون الاحتياطي.</div>
+</section>
+
+<!-- ===================== LIMITS ===================== -->
+<section class="chapter">
+  <div class="eyebrow">8</div>
+  <h2>حدود التحليل: ما لا تستطيع البيانات إثباته</h2>
+  <table>
+    <tr><th style="width:32%">الحد</th><th>ماذا يعني لقراراتكم</th></tr>
+    <tr><td><b>الارتباط لا يثبت السبب</b></td><td>العروض لم توزَّع عشوائيًا. ضبطنا الوجبة والمركز والأسبوع والخصم، لكننا لا نستطيع إثبات أن العرض <b>سبب</b> الزيادة. التجربة العشوائية في التوصية 3 هي طريقة الإثبات.</td></tr>
+    <tr><td><b>لا توجد تواريخ حقيقية</b></td><td>الأسابيع مرقّمة فقط، فلا نستطيع ربط القفزات (مثل الأسبوع 48) بمواسم أو أعياد.</td></tr>
+    <tr><td><b>المدن والمناطق مشفّرة</b></td><td>أرقام بلا أسماء، فلا نعرف أي مدينة أفضل، ولا نربط النتائج بالجغرافيا.</td></tr>
+    <tr><td><b>الطلب المسجّل هو الطلب المُلبّى</b></td><td>حين نفدت وجبة، لم يُسجَّل الطلب الضائع. فالطلب والتذبذب الحقيقيان قد يكونان أعلى مما قسنا.</td></tr>
+    <tr><td><b>لا بيانات مخزون أو هدر أو تكلفة</b></td><td>المحاكاة تقيس الفائض والنقص <b>بعدد الطلبات</b>، لا بالكيلوغرامات أو المال، ولا نستطيع الحكم على ربحية أي عرض.</td></tr>
+    <tr><td><b>المخزون الاحتياطي تقدير أولي</b></td><td>يفترض أن الطلب يتوزع بشكل منتظم حول المتوسط. يُضبط بالتجربة.</td></tr>
+  </table>
+</section>
+
+<!-- ===================== METHOD + AI ===================== -->
+<section class="chapter">
+  <div class="eyebrow">9</div>
+  <h2>كيف عملنا (للمهتمين بالتفاصيل)</h2>
+  <table>
+    <tr><th style="width:24%">الخطوة</th><th>ماذا فعلنا</th><th style="width:26%">الدفتر</th></tr>
+    <tr><td>تجهيز البيانات</td><td>ربط الملفات، والتحقق آليًا من أن عدد الصفوف ومجموع الطلبات لم يتغيرا</td><td class="ltr">01_data_preparation</td></tr>
+    <tr><td>فحص الجودة</td><td>المفقود والمكرر والشاذ والأسعار والأسابيع الناقصة</td><td class="ltr">02_data_quality</td></tr>
+    <tr><td>الاستكشاف (س1–س3)</td><td>المؤشرات، وقاعدة 80%، والنمو مثلًا بمثل، والمراكز</td><td class="ltr">03_exploration_kpis</td></tr>
+    <tr><td>أثر العروض (س4–س5)</td><td>مقارنة الوجبة نفسها في المركز نفسه بثلاث درجات من الضبط، واختبارات إحصائية</td><td class="ltr">04_promo_discount_effect</td></tr>
+    <tr><td>التذبذب (س6)</td><td>ترتيب الوجبات بالحجم والتذبذب معًا</td><td class="ltr">05_volatility_safety_stock</td></tr>
+    <tr><td>الرسوم</td><td>رسوم بالعربية، وعنوان كل رسم يقول النتيجة</td><td class="ltr">06_report_figures</td></tr>
+    <tr><td>التنبؤ والمحاكاة</td><td><span class="ltr">Linear Regression</span> و<span class="ltr">Random Forest</span>، وملف الاختبار، ومحاكاة الشراء</td><td class="ltr">07_forecast_purchase</td></tr>
+  </table>
+
+  <h3>كيف استخدمنا الذكاء الاصطناعي</h3>
+  <p>استخدمنا <span class="ltr">Claude Code</span> مساعدًا للبرمجة، وخصّصناه للمشروع: ملف تعليمات يصف البيانات والأسئلة، وقاعدتان (للكود والبيانات، ولأمانة التقرير)، ومنع فعلي من تعديل البيانات الخام، ومهارتان كتبناهما (مؤشرات الطلب، واختبار أثر العروض). <b>والأهم كان التحقق.</b> هذه أخطاء كشفها التحقق وصُحّحت قبل التقرير:</p>
+  <table>
+    <tr><th style="width:42%">الخطأ</th><th>التصحيح</th></tr>
+    <tr><td>ملء الأسابيع الغائبة بأصفار ضخّم التذبذب</td><td>الغياب = «لم تُعرض»، لا «طلب صفر»</td></tr>
+    <tr><td>«التذبذب سببه العروض»</td><td>صحيح على مستوى الشركة (35%)، لا المركز (13%)</td></tr>
+    <tr><td>المحاكاة الأولى قارنت طريقتين بنسبتي تلبية مختلفتين</td><td>أُعيدت بنفس نسبة التلبية</td></tr>
+    <tr><td>رقم في رسم (17%) يخالف الخلاصة (13%)</td><td>توحيد المصدر</td></tr>
+  </table>
+  <p class="small muted">كل رقم في هذا التقرير ناتج عن دفتر في المستودع، وكل رسم رُوجع بصريًا قبل اعتماده.</p>
+</section>
+
+<!-- ===================== APPENDIX ===================== -->
+<section class="chapter">
+  <div class="eyebrow">ملحق</div>
+  <h2>مصطلحات بلغة بسيطة</h2>
+  <dl class="gloss">
+    <dt>الوسيط</dt><dd>القيمة في المنتصف بعد الترتيب. أفضل من المتوسط حين توجد قيم كبيرة جدًا تشدّ المتوسط لأعلى.</dd>
+    <dt>المقارنة «مثلًا بمثل»</dt><dd>مقارنة الوجبة نفسها في المركز نفسه في ظروف مختلفة، بدل مقارنة وجبات أو مراكز مختلفة.</dd>
+    <dt>المدى المرجّح (فترة الثقة 95%)</dt><dd>المدى الذي نثق أن الرقم الحقيقي يقع فيه. +73% (67%–78%) يعني أن الأثر الحقيقي على الأرجح بين 67% و78%.</dd>
+    <dt>دال إحصائيًا</dt><dd>الفرق أكبر من أن يكون صدفة. ومع بيانات بهذا الحجم تكون معظم الفروق دالة، لذلك نركّز على <b>حجم</b> الأثر.</dd>
+    <dt>التذبذب (CV)</dt><dd>كم يتقلب الطلب مقارنة بمتوسطه. 0.3 يعني أن الطلب يتغير عادةً بحوالي 30% حول متوسطه.</dd>
+    <dt>المخزون الاحتياطي</dt><dd>كمية فوق المتوقع تحمي من النفاد. حسبناه ليغطي حوالي 95% من الأسابيع.</dd>
+    <dt>متوسط الخطأ (MAE)</dt><dd>متوسط الفرق بين التنبؤ والطلب الفعلي بعدد الطلبات. 59 يعني أن التنبؤ يبعد في المتوسط 59 طلبًا عن الحقيقة.</dd>
+    <dt>نسبة الخطأ (WAPE)</dt><dd>مجموع الأخطاء ÷ مجموع الطلب. 26% يعني أن الخطأ يساوي ربع الطلب تقريبًا.</dd>
+    <dt>Random Forest</dt><dd>نموذج يجمع مئات «أشجار القرار» البسيطة، كل شجرة تتعلم قواعد مثل: «إذا كان هناك بريد والخصم أكبر من 20%، فالطلب أعلى»، ثم يأخذ متوسط إجاباتها.</dd>
+    <dt>نسبة التلبية</dt><dd>نسبة الطلبات التي وجدت الوجبة متوفرة.</dd>
+  </dl>
+
+  <h3>مصادر الأرقام</h3>
+  <table>
+    <tr><th>القسم</th><th>الدفتر في المستودع</th></tr>
+    <tr><td>البيانات وجودتها</td><td class="ltr">notebooks/01_data_preparation · 02_data_quality</td></tr>
+    <tr><td>س1–س3 والمؤشرات</td><td class="ltr">notebooks/03_exploration_kpis</td></tr>
+    <tr><td>س4–س5</td><td class="ltr">notebooks/04_promo_discount_effect</td></tr>
+    <tr><td>س6</td><td class="ltr">notebooks/05_volatility_safety_stock</td></tr>
+    <tr><td>التنبؤ والمحاكاة</td><td class="ltr">notebooks/07_forecast_purchase</td></tr>
+  </table>
+  <p class="small muted">المستودع: <span class="ltr">github.com/rozan-alawar/food-demand-analysis</span> · قرارات التنظيف والتحليل: <span class="ltr">docs/decisions.md</span></p>
+</section>
+
+</body>
+</html>
