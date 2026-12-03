@@ -9,3 +9,4 @@ ipykernel
 pyarrow
 arabic-reshaper
 python-bidi
+scikit-learn
